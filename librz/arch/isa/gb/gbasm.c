@@ -291,7 +291,7 @@ RZ_IPI int gbAsm(const RzAsm *a, RzAsmOp *op, const char *buf) {
 		default:
 			if (!strncmp(buf_asm + 4, "sp", 2)) {
 				opbuf[0] = 0x3b;
-			} else if (!strncmp(buf_asm, "[hl]", 4)) {
+			} else if (!strncmp(buf_asm + 4, "[hl]", 4)) {
 				opbuf[0] = 0x35;
 			} else {
 				len = 0;
@@ -303,7 +303,7 @@ RZ_IPI int gbAsm(const RzAsm *a, RzAsmOp *op, const char *buf) {
 		opbuf[0] = 0x07;
 		break;
 	case 0x72726361: // rrca
-		opbuf[0] = 0xf0;
+		opbuf[0] = 0x0f;
 		break;
 	case 0x73746f70: // stop
 		opbuf[0] = 0x10;
@@ -329,7 +329,7 @@ RZ_IPI int gbAsm(const RzAsm *a, RzAsmOp *op, const char *buf) {
 			num = rz_num_get(NULL, buf_asm + 7);
 			opbuf[1] = (ut8)(num & 0xff);
 			len = 2;
-		} else if (!strcmp(buf_asm, "hl,bc")) {
+		} else if (!strcmp(buf_asm + 4, "hl,bc")) {
 			opbuf[0] = 0x09;
 		} else if (!strcmp(buf_asm + 4, "hl,de")) {
 			opbuf[0] = 0x19;
@@ -633,7 +633,7 @@ RZ_IPI int gbAsm(const RzAsm *a, RzAsmOp *op, const char *buf) {
 		break;
 	case 0x73726c:
 		opbuf[0] = 0xcb;
-		len = gb_parse_cb1(opbuf + 1, 6, buf_asm, 0x38) ? 2 : 0;
+		len = gb_parse_cb1(opbuf + 1, 5, buf_asm, 0x38) ? 2 : 0;
 		break;
 	case 0x626974:
 		opbuf[0] = 0xcb;
